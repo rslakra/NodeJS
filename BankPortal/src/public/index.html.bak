@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<title>W3.CSS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/x-icon" href="images/favicon.ico">
+<!-- <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css"> -->
+<!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"> -->
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/styles-font-awesome-min.css">
+
+<!-- JavaScript -->
+<script src="js/core.js"></script>
+
+<body>
+
+  <!-- Sidebar -->
+  <div class="dm-sidebar dm-bar-block dm-blue dm-xxlarge" style="width:70px">
+    <a href="indexBank.html" class="dm-bar-item dm-button"><i class="fa fa-home"></i></a>
+    <a href="#" class="dm-bar-item dm-button"><i class="fa fa-info-circle"></i></a>
+    <a href="#" class="dm-bar-item dm-button"><i class="fa fa-comment-o"></i></a>        
+    <a href="#" class="dm-bar-item dm-button"><i class="fa fa-search"></i></a>
+    <a href="#" class="dm-bar-item dm-button"><i class="fa fa-envelope"></i></a>
+    <a href="#" class="dm-bar-item dm-button"><i class="fa fa-globe"></i></a>
+    <a href="#" class="dm-bar-item dm-button"><i class="fa fa-trash"></i></a>
+  </div>
+
+  <!-- Sidebar Right Container -->
+  <div style="margin-left:70px">
+
+    <!-- Header -->
+    <header class="dm-container dm-blue">
+      <!-- <img src="images/blue_hori_line.png" alt="Banking Portal" style="width: 100%;"> -->
+      <h2>Banking Portal</h2>
+    </header>
+
+    <!-- Top Menu Items -->
+    <div class="dm-bar dm-blue dm-card-2 notranslate">
+      <a href="#" class="dm-button" onclick="selectMenuIem('menuItemClass', 'Home');">Home</a>
+      <a href="#" class="dm-button" onclick="selectMenuIem('menuItemClass', 'Transfer');">Transer</a>      
+      <a href="#" class="dm-bar-item dm-btn bar-item-hover dm-right" onclick="selectMenuIem('menuItemClass', 'Profile');">Profile</a>
+    </div>
+
+    <!-- Tab 1 -->
+    <div id="Home" class="dm-container menuItemClass">
+      <h2>Home</h2>
+      <a href="indexBank.html" class="dm-button">Home</a>
+      <p>London is the capital city of England.</p>
+      <img src="images/banner-green.png" alt="Banner" style="width: 100%;">
+      <p>London, the capital of England and the United Kingdom, is a 21st-century city with history stretching back to Roman times. At its centre stand the imposing Houses of Parliament, the iconic ‘Big Ben’ clock tower and Westminster Abbey, site of British monarch coronations. Across the Thames River, the London Eye observation wheel provides panoramic views of the South Bank cultural complex, and the entire city.</p>
+    </div>
+
+    <!-- Tab 2 -->
+    <div id="Transfer" class="dm-container menuItemClass" style="display:none">
+      <h2>Transfer</h2>
+      <p>Paris is the capital of France.</p>
+      <img src="images/banner-black.png" alt="Banner" style="width: 100%;">
+      <p>Paris, France's capital, is a major European city and a global center for art, fashion, gastronomy and culture. Its 19th-century cityscape is crisscrossed by wide boulevards and the River Seine. Beyond such landmarks as the Eiffel Tower and the 12th-century, Gothic Notre-Dame cathedral, the city is known for its cafe culture and designer boutiques along the Rue du Faubourg Saint-Honoré.</p>
+    </div>
+
+    <!-- Tab 3 -->
+    <div id="Profile" class="dm-container menuItemClass" style="display:none">
+      <h2>Profile</h2>
+      <p>Tokyo is the capital of Japan.</p>
+      <img src="images/beach.jpeg" alt="Banner" style="width: 100%;">
+      <p>Tokyo, Japan’s busy capital, mixes the ultramodern and the traditional, from neon-lit skyscrapers to historic temples. The opulent Meiji Shinto Shrine is known for its towering gate and surrounding woods. The Imperial Palace sits amid large public gardens. The city's many museums offer exhibits ranging from classical art (in the Tokyo National Museum) to a reconstructed kabuki theater (in the Edo-Tokyo Museum).</p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="dm-container dm-blue">
+      <h5>2022 - Banking Portal @RSL Inc</h5>
+    </footer>
+
+  </div>
+
+</body>
+
+</html>

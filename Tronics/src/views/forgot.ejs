@@ -1,0 +1,43 @@
+<%- include('fragments/head', { styles: ['/css/auth-styles.css'] }) %>
+<%- include('fragments/header') %>
+<%# page data from authRouter: error=message, sent=true after a link was requested, values=previously entered values %>
+<% const message = locals.error || null; %>
+<% const sent = Boolean(locals.sent); %>
+<% const entered = locals.values || {}; %>
+
+    <section class="sec_include">
+      <div class="container">
+
+        <div class="row">
+          <div class="col-xs-12 col-sm-10 col-sm-offset-1 col-md-6 col-md-offset-3">
+
+            <div class="form">
+              <h1>Forgot Password?</h1>
+
+              <% if (sent) { %>
+              <p class="form-success" role="status">If an account exists for that email address, we have sent a link to reset the password. The link works once and expires in 1 hour.</p>
+              <% } else { %>
+              <p class="form-note">Enter the email address you signed up with and we will send you a link to choose a new password.</p>
+              <% if (message) { %>
+              <p class="form-error" role="alert"><%= message %></p>
+              <% } %>
+              <form action="/auth/forgot-password" method="post">
+                <div class="field-wrap">
+                  <label>Email Address<span class="req">*</span></label>
+                  <input type="email" name="email" value="<%= entered.email || '' %>" required maxlength="254" autocomplete="email" />
+                </div>
+
+                <button type="submit" class="button button-block">Send Reset Link</button>
+              </form>
+              <% } %>
+
+              <p class="form-links"><a href="/auth/login">Back to Log In</a></p>
+            </div> <!-- /form -->
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+<%- include('fragments/footer', { scripts: ['/js/signup-login-form.js'] }) %>

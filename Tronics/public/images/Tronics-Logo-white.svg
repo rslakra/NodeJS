@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="255px" height="43px" viewBox="0 0 255 43" version="1.1" xmlns="http://www.w3.org/2000/svg">
+    <title>Tronics</title>
+    <desc>Tronics logo (white): ring with a T mark and the TRONICS wordmark.</desc>
+    <g id="Tronics-Logo-white" fill="#FFFFFF">
+        <!-- ring + T mark -->
+        <circle cx="21.5" cy="21.5" r="19" fill="none" stroke="#FFFFFF" stroke-width="4"></circle>
+        <rect x="10.5" y="11" width="22" height="5.5"></rect>
+        <rect x="18.75" y="11" width="5.5" height="22"></rect>
+        <!-- wordmark -->
+        <text x="52" y="31.5" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="4">TRONICS</text>
+    </g>
+</svg>

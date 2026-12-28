@@ -1,0 +1,24 @@
+<%# Page start: doctype and <head>. Optional locals:
+  pageTitle - page title (default: Tronics)
+  styles - extra stylesheet paths, e.g. ['/css/auth-styles.css']
+  %>
+  <!DOCTYPE html>
+  <html>
+
+  <head>
+    <title>
+      <%= locals.pageTitle || 'Tronics' %>
+    </title>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="/css/bootstrap.min.css" rel="stylesheet">
+    <%# everything is served from this site (no CDNs), so the pages work without internet. Open Sans is declared in
+      styles.css %>
+      <link href="/css/font-awesome.min.css" rel="stylesheet">
+      <link href="/css/styles.css" rel="stylesheet">
+      <% (locals.styles || []).forEach((style)=> { %>
+        <link href="<%= style %>" rel="stylesheet">
+        <% }) %>
+          <link rel="shortcut icon" type="image/svg+xml" href="/images/T.svg" />
+  </head>

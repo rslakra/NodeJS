@@ -1,0 +1,253 @@
+/*
+ * Sign-up / login form, styled like the rest of the site (see styles.css):
+ * white surface, Open Sans, grey text (#5E5E5E headings, #9C9C9C secondary), the teal accent (#51B5B1)
+ * and pill-shaped buttons (border-radius 40px, as on the home page "Sign up today" button).
+ * Every rule is scoped to .form so it cannot change the header, footer or other pages.
+ * Colors: #51B5B1 accent, #3e9b97 accent (hover), #F2F2F2 light grey (as the footer), #5E5E5E and #9C9C9C greys.
+ */
+
+.form {
+    background: #ffffff;
+    border: 1px solid #e3e3e3;
+    border-radius: 4px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    padding: 40px;
+    margin: 0 auto;
+    font-family: 'Open Sans', sans-serif;
+}
+
+@media (max-width: 480px) {
+    .form {
+        padding: 25px 20px;
+    }
+}
+
+.form a {
+    color: #51B5B1;
+    text-decoration: none;
+    transition: .3s ease;
+}
+
+.form a:hover {
+    color: #3e9b97;
+}
+
+/* Sign Up / Log In tabs: one pill split in two */
+.form .tab-group {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 30px 0;
+}
+
+.form .tab-group:after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+.form .tab-group li a {
+    display: block;
+    padding: 12px 15px;
+    background: #F2F2F2;
+    color: #5E5E5E;
+    font-size: 16px;
+    font-weight: 600;
+    float: left;
+    width: 50%;
+    text-align: center;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.form .tab-group li:first-child a {
+    border-radius: 40px 0 0 40px;
+}
+
+.form .tab-group li:last-child a {
+    border-radius: 0 40px 40px 0;
+}
+
+.form .tab-group li a:hover {
+    background: #dcefee;
+    color: #3e9b97;
+}
+
+.form .tab-group .active a,
+.form .tab-group .active a:hover {
+    background: #51B5B1;
+    color: #ffffff;
+}
+
+/* the Log In form is hidden until its tab is clicked */
+.form .tab-content>div:last-child {
+    display: none;
+}
+
+/* the server shows the Log In form first (e.g. after a wrong password) */
+.form--login .tab-content>div:first-child {
+    display: none;
+}
+
+.form--login .tab-content>div:last-child {
+    display: block;
+}
+
+/* error message above a form */
+.form .form-error {
+    margin: 0 0 25px;
+    padding: 10px 14px;
+    border: 1px solid #e0a5a1;
+    border-radius: 4px;
+    background: #fbeceb;
+    color: #a94442;
+    font-size: 14px;
+}
+
+/* good-news message above a form (e.g. "password updated") */
+.form .form-success {
+    margin: 0 0 25px;
+    padding: 10px 14px;
+    border: 1px solid #51B5B1;
+    border-radius: 4px;
+    background: #e8f6f5;
+    color: #2f7c78;
+    font-size: 14px;
+}
+
+/* short explanation under the title */
+.form .form-note {
+    margin: -15px 0 25px;
+    text-align: center;
+    color: #9C9C9C;
+    font-size: 14px;
+}
+
+/* links under a form, e.g. "Back to Log In" */
+.form .form-links {
+    margin: 25px 0 0;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* form title: same look as the card headings on the home page */
+.form h1 {
+    text-align: center;
+    color: #5E5E5E;
+    font-size: 24px;
+    font-weight: 800;
+    margin: 0 0 30px;
+}
+
+/*
+ * floating labels: the label sits inside the empty field and moves above it once the field has a value
+ * (the script adds the "active" and "highlight" classes)
+ */
+.form .field-wrap {
+    position: relative;
+    padding-top: 24px;
+    margin-bottom: 20px;
+}
+
+.form label {
+    position: absolute;
+    top: 35px;
+    left: 13px;
+    margin: 0;
+    color: #9C9C9C;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 20px;
+    transition: all 0.25s ease;
+    -webkit-backface-visibility: hidden;
+    pointer-events: none;
+}
+
+.form label .req {
+    margin: 2px;
+    color: #e0605a;
+}
+
+.form label.active {
+    top: 2px;
+    left: 0;
+    font-size: 12px;
+}
+
+.form label.active .req {
+    opacity: 0;
+}
+
+.form label.highlight {
+    color: #51B5B1;
+}
+
+.form input,
+.form textarea {
+    display: block;
+    width: 100%;
+    height: 42px;
+    padding: 8px 12px;
+    background: #ffffff;
+    border: 1px solid #cfcfcf;
+    border-radius: 4px;
+    box-shadow: none;
+    color: #5E5E5E;
+    font-size: 16px;
+    transition: border-color .25s ease, box-shadow .25s ease;
+}
+
+.form input:focus,
+.form textarea:focus {
+    outline: 0;
+    border-color: #51B5B1;
+    box-shadow: 0 0 0 3px rgba(81, 181, 177, 0.2);
+}
+
+/* first name and last name side by side */
+.form .top-row:after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+.form .top-row>div {
+    float: left;
+    width: 48%;
+    margin-right: 4%;
+}
+
+.form .top-row>div:last-child {
+    margin: 0;
+}
+
+/* buttons: same pill as the home page "Sign up today" button */
+.form .button {
+    display: inline-block;
+    border: 0;
+    outline: none;
+    border-radius: 40px;
+    padding: 10px 40px;
+    background: #51B5B1;
+    color: #ffffff;
+    font-size: 1.2em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .3s ease;
+    -webkit-appearance: none;
+}
+
+.form .button:hover,
+.form .button:focus {
+    background: #3e9b97;
+}
+
+.form .button-block {
+    display: block;
+    width: 100%;
+}
+
+.form .forgot {
+    margin: 0 0 20px;
+    text-align: right;
+    font-size: 14px;
+}

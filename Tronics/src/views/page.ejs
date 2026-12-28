@@ -1,0 +1,21 @@
+<%- include('fragments/head') %>
+  <%- include('fragments/header') %>
+
+    <section class="sec_include">
+      <div class="container">
+        <div class="row">
+          <div class="col-xs-12 adj_text">
+            <h3>
+              <%= heading %>
+            </h3>
+            <% paragraphs.forEach((paragraph)=> { %>
+              <p>
+                <%= paragraph %>
+              </p>
+              <% }) %>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <%- include('fragments/footer') %>

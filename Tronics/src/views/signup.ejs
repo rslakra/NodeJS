@@ -1,0 +1,103 @@
+<%- include('fragments/head', { styles: ['/css/auth-styles.css'] }) %>
+  <%- include('fragments/header') %>
+    <%# page data from authRouter: tab=which form is shown first, error=message, values=previously entered values %>
+      <% const activeTab=locals.tab==='login' ? 'login' : 'signup' ; %>
+        <% const message=locals.error || null; %>
+          <% const notice=locals.notice || null; %>
+            <% const entered=locals.values || {}; %>
+
+              <section class="sec_include">
+                <div class="container">
+
+                  <div class="row">
+                    <div class="col-xs-12 col-sm-10 col-sm-offset-1 col-md-6 col-md-offset-3">
+
+                      <div class="form<%= activeTab === 'login' ? ' form--login' : '' %>">
+                        <ul class="tab-group">
+                          <li class="tab<%= activeTab === 'signup' ? ' active' : '' %>"><a href="#signup">Sign Up</a>
+                          </li>
+                          <li class="tab<%= activeTab === 'login' ? ' active' : '' %>"><a href="#login">Log In</a></li>
+                        </ul>
+                        <div class="tab-content">
+                          <!-- SignUp Form -->
+                          <div id="signup">
+                            <h1>Sign Up</h1>
+                            <% if (message && activeTab==='signup' ) { %>
+                              <p class="form-error" role="alert">
+                                <%= message %>
+                              </p>
+                              <% } %>
+                                <form action="/auth/signUp" method="post">
+                                  <div class="top-row">
+                                    <div class="field-wrap">
+                                      <label>First Name<span class="req">*</span></label>
+                                      <input type="text" name="firstName"
+                                        value="<%= activeTab === 'signup' ? (entered.firstName || '') : '' %>" required
+                                        maxlength="50" autocomplete="off" />
+                                    </div>
+
+                                    <div class="field-wrap">
+                                      <label>Last Name<span class="req">*</span></label>
+                                      <input type="text" name="lastName"
+                                        value="<%= activeTab === 'signup' ? (entered.lastName || '') : '' %>" required
+                                        maxlength="50" autocomplete="off" />
+                                    </div>
+                                  </div>
+
+                                  <div class="field-wrap">
+                                    <label>Email Address<span class="req">*</span></label>
+                                    <input type="email" name="email"
+                                      value="<%= activeTab === 'signup' ? (entered.email || '') : '' %>" required
+                                      maxlength="254" autocomplete="off" />
+                                  </div>
+
+                                  <div class="field-wrap">
+                                    <label>Password<span class="req">*</span></label>
+                                    <input type="password" name="password" required minlength="8" maxlength="200"
+                                      autocomplete="new-password" />
+                                  </div>
+
+                                  <button type="submit" class="button button-block">Sign Up</button>
+                                </form>
+                          </div>
+
+                          <!-- Login Form -->
+                          <div id="login">
+                            <h1>Welcome Back!</h1>
+                            <% if (notice && activeTab==='login' ) { %>
+                              <p class="form-success" role="status">
+                                <%= notice %>
+                              </p>
+                              <% } %>
+                                <% if (message && activeTab==='login' ) { %>
+                                  <p class="form-error" role="alert">
+                                    <%= message %>
+                                  </p>
+                                  <% } %>
+                                    <form action="/auth/login" method="post">
+                                      <div class="field-wrap">
+                                        <label>Email Address<span class="req">*</span></label>
+                                        <input type="email" name="email"
+                                          value="<%= activeTab === 'login' ? (entered.email || '') : '' %>" required
+                                          maxlength="254" autocomplete="off" />
+                                      </div>
+                                      <div class="field-wrap">
+                                        <label>Password<span class="req">*</span></label>
+                                        <input type="password" name="password" required maxlength="200"
+                                          autocomplete="current-password" />
+                                      </div>
+
+                                      <p class="forgot"><a href="/auth/forgot-password">Forgot Password?</a></p>
+                                      <button type="submit" class="button button-block">Log In</button>
+                                    </form>
+                          </div>
+                        </div><!-- tab-content -->
+                      </div> <!-- /form -->
+
+                    </div>
+                  </div>
+
+                </div>
+              </section>
+
+              <%- include('fragments/footer', { scripts: ['/js/signup-login-form.js'] }) %>

@@ -1,0 +1,37 @@
+<%- include('fragments/head') %>
+  <%- include('fragments/header') %>
+
+    <section class="sec_include">
+      <div class="container">
+
+        <!-- If need each sessioon in next row, move the row <div class="row"> under sessions.map() loop -->
+        <div class="row">
+          <!-- session data -->
+          <div class="col-xs-12 col-sm-4 col-md-4 adj_text">
+            <h3>Title:<%=session.title%> (<%=session.id%>)</h3>
+            <!-- <p>Speaker: <%=session.speakers[0].name%></p> -->
+            <p>Speaker(s):
+              <!-- session speakers -->
+              <% session.speakers.map((speaker, index)=> { %>
+                <%=speaker.name%> (<%=speaker.id%>)&nbsp;
+                    <% }) %>
+            </p>
+            <p>Session Time: <%=session.day%>,&nbsp;&nbsp;<%=session.startsAt%>&nbsp;-&nbsp;<%=session.endsAt%>
+            </p>
+            <p>Room: <%=session.room%>
+            </p>
+            <p>Format: <%=session.format%>
+            </p>
+            <p>Track: <%=session.track%>
+            </p>
+            <p>Level: <%=session.level%>
+            </p>
+            <p>Description: <%=session.description%>
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <%- include('fragments/footer') %>

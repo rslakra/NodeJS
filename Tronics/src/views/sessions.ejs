@@ -1,0 +1,30 @@
+<%- include('fragments/head') %>
+  <%- include('fragments/header') %>
+
+    <section class="sec_include">
+      <div class="container">
+
+        <!-- If need each sessioon in next row, move the row <div class="row"> under sessions.map() loop -->
+        <div class="row">
+          <!-- sessionRouter data mapping -->
+          <% sessions.map((session, index)=> { %>
+            <div class="col-xs-12 col-sm-4 col-md-4 adj_text">
+              <h3>
+                <%=session.title%>
+              </h3>
+              <p>
+                <%=session.description.slice(0, 250)%>
+              </p>
+              <!-- <img src="images/<%=session.imageName%>" alt="<%=session.imageName%>"/>
+            <div class="read-more-btn">
+              <a href="#" class="btn-oval">Learn More</a>
+            </div> -->
+              <a href="/sessions/<%=session._id%>" class="btn-oval">Learn More</a>
+            </div>
+            <% }) %>
+        </div>
+
+      </div>
+    </section>
+
+    <%- include('fragments/footer') %>

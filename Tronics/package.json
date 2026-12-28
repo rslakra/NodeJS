@@ -1,0 +1,27 @@
+{
+  "name": "Tronics",
+  "version": "1.0.0",
+  "description": "The Node.js Tronics Application",
+  "main": "index.js",
+  "scripts": {
+    "start": "DEBUG=Tronics,Tronics:* nodemon app.js",
+    "debug": "DEBUG=* nodemon app.js",
+    "test": "node --test"
+  },
+  "author": "Rohtash Lakra",
+  "license": "ISC",
+  "dependencies": {
+    "chalk": "4.1.1",
+    "debug": "^4.3.4",
+    "dotenv": "^18.0.10",
+    "ejs": "^3.1.8",
+    "express": "^4.18.2",
+    "mongodb": "^4.9.1",
+    "morgan": "1.10.0",
+    "nodemon": "^3.0.1"
+  },
+  "nodemonConfig": {
+    "restartable": "restart",
+    "delay": 2500
+  }
+}

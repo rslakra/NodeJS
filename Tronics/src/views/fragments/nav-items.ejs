@@ -1,0 +1,10 @@
+<%# Menu items from src/navigation.js. Optional local: markActive - mark the "current" item with the "active" css class. %>
+<% navigation.mainLinks.forEach((link) => {
+  const itemClass = (locals.markActive && link.current) ? ' active' : '';
+  const linkClass = link.disabled ? ' disabled' : '';
+  const badge = link.current ? '<span class="sr-only">(current)</span>' : '';
+%>
+<li class="nav-item<%= itemClass %>">
+  <a class="nav-link<%= linkClass %>" href="<%= link.href %>"><%= link.label %><%- badge %></a>
+</li>
+<% }) %>
